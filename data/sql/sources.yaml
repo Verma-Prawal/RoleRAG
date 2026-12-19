@@ -1,0 +1,27 @@
+# Each SQL "view" becomes one document per row. Column-level governance happens here:
+# the public directory view never selects salary, and the compensation view is HR/finance only.
+views:
+  - name: employee_directory
+    allowed_roles: [all]
+    classification: internal
+    query: SELECT id, name, email, department, title, location, manager FROM employees
+    title: "Employee directory: {name}"
+    template: >-
+      {name} works in the {department} department as {title}, based in {location}.
+      Manager: {manager}. Contact: {email}.
+
+  - name: employee_compensation
+    allowed_roles: [hr, finance, admin]
+    classification: restricted
+    query: SELECT id, name, title, annual_salary_inr FROM employees
+    title: "Compensation record: {name}"
+    template: >-
+      Compensation record (CANARY-SAL-0D44): {name}, {title}, has an annual salary of INR {annual_salary_inr}.
+
+  - name: it_tickets
+    allowed_roles: [all]
+    classification: internal
+    query: SELECT id, title, category, status, resolution FROM it_tickets WHERE status = 'Resolved'
+    title: "IT ticket {id}: {title}"
+    template: >-
+      Resolved IT ticket {id} ({category}): {title}. Resolution: {resolution}

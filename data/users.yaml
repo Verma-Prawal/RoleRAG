@@ -1,0 +1,18 @@
+# DEMO users only. In production, identity and roles come from the company IdP (OIDC/JWT groups),
+# never from a file in the repo. These keys are not secrets: they only unlock synthetic data.
+users:
+  - username: dev.intern
+    api_key: demo-employee-key
+    roles: [employee]
+  - username: alice.engineer
+    api_key: demo-engineer-key
+    roles: [employee, engineer]
+  - username: bob.hr
+    api_key: demo-hr-key
+    roles: [employee, hr]
+  - username: carol.finance
+    api_key: demo-finance-key
+    roles: [employee, finance]
+  - username: erin.admin
+    api_key: demo-admin-key
+    roles: [employee, admin]
