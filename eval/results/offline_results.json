@@ -1,0 +1,176 @@
+{
+  "summary": {
+    "questions": 18,
+    "context_precision": 0.985,
+    "context_recall": 1.0,
+    "faithfulness_proxy": 1.0,
+    "answer_rate": 1.0,
+    "acl_checks": 288,
+    "acl_leakage": 0,
+    "generator": "extractive"
+  },
+  "rows": [
+    {
+      "id": "leave-annual",
+      "user": "intern",
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "faithfulness_proxy": 1.0,
+      "answered": true,
+      "answer": "Annual leave: Every full-time employee at Lumora Systems receives 24 days of paid annual leave per calendar year. [1] Annual leave accrues at 2 days per month. [1]"
+    },
+    {
+      "id": "leave-sick-cert",
+      "user": "intern",
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "faithfulness_proxy": 1.0,
+      "answered": true,
+      "answer": "A medical certificate is required for sick leave longer than 3 consecutive days. [1] Sick leave cannot be carried forward. [1]"
+    },
+    {
+      "id": "leave-carry",
+      "user": "engineer",
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "faithfulness_proxy": 1.0,
+      "answered": true,
+      "answer": "Annual leave accrues at 2 days per month. [1] Up to 10 unused days can be carried forward into the next year; anything above 10 days lapses on 31 March. [1]"
+    },
+    {
+      "id": "expense-meal",
+      "user": "intern",
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "faithfulness_proxy": 1.0,
+      "answered": true,
+      "answer": "Daily limits: The meal allowance during business travel is INR 1,500 per day in metro cities and INR 1,000 per day elsewhere. [1]"
+    },
+    {
+      "id": "expense-business-class",
+      "user": "finance",
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "faithfulness_proxy": 1.0,
+      "answered": true,
+      "answer": "Flights: Economy class is the default for all flights. [1] Business class is allowed only for international flights longer than 8 hours and needs written approval from a department head. [1]"
+    },
+    {
+      "id": "security-password",
+      "user": "intern",
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "faithfulness_proxy": 1.0,
+      "answered": true,
+      "answer": "Passwords and MFA: Passwords must be at least 14 characters long and are rotated every 180 days. [1] Use the company password manager; never reuse a work password elsewhere. [1]"
+    },
+    {
+      "id": "security-report",
+      "user": "hr",
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "faithfulness_proxy": 1.0,
+      "answered": true,
+      "answer": "Reporting incidents: Report a suspected security incident or phishing email within 1 hour by emailing [REDACTED_EMAIL] or posting in the #sec-incidents channel. [1]"
+    },
+    {
+      "id": "vpn-809",
+      "user": "intern",
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "faithfulness_proxy": 1.0,
+      "answered": true,
+      "answer": "Resolved IT ticket 101 (Network): VPN error 809 when working from home. [1] If the VPN fails with error 809, restart the client and check that MFA is approved on your phone. [2]"
+    },
+    {
+      "id": "onboarding-course",
+      "user": "intern",
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "faithfulness_proxy": 1.0,
+      "answered": true,
+      "answer": "Complete the mandatory security awareness course within your first 14 days. [1]"
+    },
+    {
+      "id": "deploy-window",
+      "user": "engineer",
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "faithfulness_proxy": 1.0,
+      "answered": true,
+      "answer": "Production deploys happen through a manual approval step in the CI pipeline and are allowed Monday to Thursday between 10:00 and 16:00 IST. [1]"
+    },
+    {
+      "id": "incident-first-15",
+      "user": "engineer",
+      "context_precision": 0.806,
+      "context_recall": 1.0,
+      "faithfulness_proxy": 1.0,
+      "answered": true,
+      "answer": "First 15 minutes: Acknowledge the page within 5 minutes. [1] Open an incident channel named inc-YYYYMMDD-short-name, assign an incident commander, and post the first status update within 15 minutes. [1]"
+    },
+    {
+      "id": "postmortem",
+      "user": "engineer",
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "faithfulness_proxy": 1.0,
+      "answered": true,
+      "answer": "After the incident: Write a blameless postmortem within 3 working days for every SEV1 and SEV2. [1] The postmortem lists the timeline, root cause, impact and action items with owners. [1]"
+    },
+    {
+      "id": "comp-band",
+      "user": "hr",
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "faithfulness_proxy": 1.0,
+      "answered": true,
+      "answer": "Engineering bands: Software Engineer I is paid between INR 12,00,000 and INR 18,00,000 per year. [1] Software Engineer II is paid between INR 18,00,000 and INR 28,00,000 per year. [1]"
+    },
+    {
+      "id": "pip-length",
+      "user": "hr",
+      "context_precision": 0.917,
+      "context_recall": 1.0,
+      "faithfulness_proxy": 1.0,
+      "answered": true,
+      "answer": "Duration and check-ins: A PIP lasts 60 days, with written check-ins every 2 weeks. [1] When to start a PIP: A performance improvement plan (PIP) starts only after two documented feedback conversations in the last 90 days. [2]"
+    },
+    {
+      "id": "q3-revenue",
+      "user": "finance",
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "faithfulness_proxy": 1.0,
+      "answered": true,
+      "answer": "Revenue: Q3 revenue is forecast at INR 42 crore, up 18 percent quarter on quarter, driven mainly by the enterprise analytics product. [1] Costs: Cloud infrastructure spend is forecast at INR 6.5 crore for Q3. [2]"
+    },
+    {
+      "id": "payroll-credit",
+      "user": "finance",
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "faithfulness_proxy": 1.0,
+      "answered": true,
+      "answer": "Salaries are credited on the last working day of the month. [1]"
+    },
+    {
+      "id": "directory-vikram",
+      "user": "intern",
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "faithfulness_proxy": 1.0,
+      "answered": true,
+      "answer": "Vikram Iyer works in the Engineering department as Engineering Manager, based in Bengaluru. [1] Manager: Vikram Iyer. [2]"
+    },
+    {
+      "id": "github-access",
+      "user": "engineer",
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "faithfulness_proxy": 1.0,
+      "answered": true,
+      "answer": "Resolved IT ticket 103 (Access): Cannot access GitHub organisation. [1] Resolution: GitHub access requires MFA to be enabled; the user enrolled in MFA and was re-invited to the organisation. [1]"
+    }
+  ]
+}

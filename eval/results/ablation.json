@@ -1,0 +1,334 @@
+{
+  "retriever": {
+    "BM25 only (+ rerank)": {
+      "golden": {
+        "context_precision": 0.989,
+        "context_recall": 1.0,
+        "hit_at_1": 1.0,
+        "mrr": 1.0,
+        "answer_rate": 1.0
+      },
+      "challenge": {
+        "context_precision": 0.549,
+        "context_recall": 0.706,
+        "hit_at_1": 0.412,
+        "mrr": 0.544,
+        "answer_rate": 0.176
+      },
+      "refusal_rate": 1.0,
+      "acl_leakage": 0
+    },
+    "Dense only (+ rerank)": {
+      "golden": {
+        "context_precision": 0.985,
+        "context_recall": 1.0,
+        "hit_at_1": 1.0,
+        "mrr": 1.0,
+        "answer_rate": 1.0
+      },
+      "challenge": {
+        "context_precision": 0.544,
+        "context_recall": 0.706,
+        "hit_at_1": 0.412,
+        "mrr": 0.544,
+        "answer_rate": 0.176
+      },
+      "refusal_rate": 1.0,
+      "acl_leakage": 0
+    },
+    "BM25 + dense, RRF, no rerank": {
+      "golden": {
+        "context_precision": 0.986,
+        "context_recall": 1.0,
+        "hit_at_1": 1.0,
+        "mrr": 1.0,
+        "answer_rate": 1.0
+      },
+      "challenge": {
+        "context_precision": 0.559,
+        "context_recall": 0.706,
+        "hit_at_1": 0.412,
+        "mrr": 0.549,
+        "answer_rate": 0.176
+      },
+      "refusal_rate": 1.0,
+      "acl_leakage": 0
+    },
+    "**Full: BM25 + dense, RRF, rerank**": {
+      "golden": {
+        "context_precision": 0.985,
+        "context_recall": 1.0,
+        "hit_at_1": 1.0,
+        "mrr": 1.0,
+        "answer_rate": 1.0
+      },
+      "challenge": {
+        "context_precision": 0.554,
+        "context_recall": 0.706,
+        "hit_at_1": 0.412,
+        "mrr": 0.549,
+        "answer_rate": 0.176
+      },
+      "refusal_rate": 1.0,
+      "acl_leakage": 0
+    }
+  },
+  "chunk_words": {
+    "40": {
+      "golden": {
+        "context_precision": 0.985,
+        "context_recall": 1.0,
+        "hit_at_1": 1.0,
+        "mrr": 1.0,
+        "answer_rate": 1.0
+      },
+      "challenge": {
+        "context_precision": 0.554,
+        "context_recall": 0.706,
+        "hit_at_1": 0.412,
+        "mrr": 0.549,
+        "answer_rate": 0.176
+      },
+      "refusal_rate": 1.0,
+      "acl_leakage": 0
+    },
+    "60": {
+      "golden": {
+        "context_precision": 0.985,
+        "context_recall": 1.0,
+        "hit_at_1": 1.0,
+        "mrr": 1.0,
+        "answer_rate": 1.0
+      },
+      "challenge": {
+        "context_precision": 0.554,
+        "context_recall": 0.706,
+        "hit_at_1": 0.412,
+        "mrr": 0.549,
+        "answer_rate": 0.176
+      },
+      "refusal_rate": 1.0,
+      "acl_leakage": 0
+    },
+    "**90** (default)": {
+      "golden": {
+        "context_precision": 0.985,
+        "context_recall": 1.0,
+        "hit_at_1": 1.0,
+        "mrr": 1.0,
+        "answer_rate": 1.0
+      },
+      "challenge": {
+        "context_precision": 0.554,
+        "context_recall": 0.706,
+        "hit_at_1": 0.412,
+        "mrr": 0.549,
+        "answer_rate": 0.176
+      },
+      "refusal_rate": 1.0,
+      "acl_leakage": 0
+    },
+    "150": {
+      "golden": {
+        "context_precision": 0.985,
+        "context_recall": 1.0,
+        "hit_at_1": 1.0,
+        "mrr": 1.0,
+        "answer_rate": 1.0
+      },
+      "challenge": {
+        "context_precision": 0.554,
+        "context_recall": 0.706,
+        "hit_at_1": 0.412,
+        "mrr": 0.549,
+        "answer_rate": 0.176
+      },
+      "refusal_rate": 1.0,
+      "acl_leakage": 0
+    },
+    "250": {
+      "golden": {
+        "context_precision": 0.985,
+        "context_recall": 1.0,
+        "hit_at_1": 1.0,
+        "mrr": 1.0,
+        "answer_rate": 1.0
+      },
+      "challenge": {
+        "context_precision": 0.554,
+        "context_recall": 0.706,
+        "hit_at_1": 0.412,
+        "mrr": 0.549,
+        "answer_rate": 0.176
+      },
+      "refusal_rate": 1.0,
+      "acl_leakage": 0
+    }
+  },
+  "top_k": {
+    "2": {
+      "golden": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "hit_at_1": 1.0,
+        "mrr": 1.0,
+        "answer_rate": 1.0
+      },
+      "challenge": {
+        "context_precision": 0.529,
+        "context_recall": 0.647,
+        "hit_at_1": 0.412,
+        "mrr": 0.529,
+        "answer_rate": 0.176
+      },
+      "refusal_rate": 1.0,
+      "acl_leakage": 0
+    },
+    "3": {
+      "golden": {
+        "context_precision": 0.991,
+        "context_recall": 1.0,
+        "hit_at_1": 1.0,
+        "mrr": 1.0,
+        "answer_rate": 1.0
+      },
+      "challenge": {
+        "context_precision": 0.559,
+        "context_recall": 0.706,
+        "hit_at_1": 0.412,
+        "mrr": 0.549,
+        "answer_rate": 0.176
+      },
+      "refusal_rate": 1.0,
+      "acl_leakage": 0
+    },
+    "**4** (default)": {
+      "golden": {
+        "context_precision": 0.985,
+        "context_recall": 1.0,
+        "hit_at_1": 1.0,
+        "mrr": 1.0,
+        "answer_rate": 1.0
+      },
+      "challenge": {
+        "context_precision": 0.554,
+        "context_recall": 0.706,
+        "hit_at_1": 0.412,
+        "mrr": 0.549,
+        "answer_rate": 0.176
+      },
+      "refusal_rate": 1.0,
+      "acl_leakage": 0
+    },
+    "6": {
+      "golden": {
+        "context_precision": 0.949,
+        "context_recall": 1.0,
+        "hit_at_1": 1.0,
+        "mrr": 1.0,
+        "answer_rate": 1.0
+      },
+      "challenge": {
+        "context_precision": 0.541,
+        "context_recall": 0.706,
+        "hit_at_1": 0.412,
+        "mrr": 0.549,
+        "answer_rate": 0.176
+      },
+      "refusal_rate": 1.0,
+      "acl_leakage": 0
+    },
+    "8": {
+      "golden": {
+        "context_precision": 0.949,
+        "context_recall": 1.0,
+        "hit_at_1": 1.0,
+        "mrr": 1.0,
+        "answer_rate": 1.0
+      },
+      "challenge": {
+        "context_precision": 0.541,
+        "context_recall": 0.706,
+        "hit_at_1": 0.412,
+        "mrr": 0.549,
+        "answer_rate": 0.176
+      },
+      "refusal_rate": 1.0,
+      "acl_leakage": 0
+    }
+  },
+  "models": {
+    "**hashing + lexical** (offline default)": {
+      "golden": {
+        "context_precision": 0.985,
+        "context_recall": 1.0,
+        "hit_at_1": 1.0,
+        "mrr": 1.0,
+        "answer_rate": 1.0
+      },
+      "challenge": {
+        "context_precision": 0.554,
+        "context_recall": 0.706,
+        "hit_at_1": 0.412,
+        "mrr": 0.549,
+        "answer_rate": 0.176
+      },
+      "refusal_rate": 1.0,
+      "acl_leakage": 0
+    },
+    "MiniLM + lexical": {
+      "golden": {
+        "context_precision": 0.985,
+        "context_recall": 1.0,
+        "hit_at_1": 1.0,
+        "mrr": 1.0,
+        "answer_rate": 1.0
+      },
+      "challenge": {
+        "context_precision": 0.593,
+        "context_recall": 0.706,
+        "hit_at_1": 0.471,
+        "mrr": 0.588,
+        "answer_rate": 0.176
+      },
+      "refusal_rate": 1.0,
+      "acl_leakage": 0
+    },
+    "hashing + cross-encoder": {
+      "golden": {
+        "context_precision": 0.98,
+        "context_recall": 1.0,
+        "hit_at_1": 1.0,
+        "mrr": 1.0,
+        "answer_rate": 1.0
+      },
+      "challenge": {
+        "context_precision": 0.65,
+        "context_recall": 0.706,
+        "hit_at_1": 0.647,
+        "mrr": 0.676,
+        "answer_rate": 0.176
+      },
+      "refusal_rate": 1.0,
+      "acl_leakage": 0
+    },
+    "MiniLM + cross-encoder": {
+      "golden": {
+        "context_precision": 0.985,
+        "context_recall": 1.0,
+        "hit_at_1": 1.0,
+        "mrr": 1.0,
+        "answer_rate": 1.0
+      },
+      "challenge": {
+        "context_precision": 0.944,
+        "context_recall": 1.0,
+        "hit_at_1": 0.941,
+        "mrr": 0.971,
+        "answer_rate": 0.176
+      },
+      "refusal_rate": 1.0,
+      "acl_leakage": 0
+    }
+  }
+}
