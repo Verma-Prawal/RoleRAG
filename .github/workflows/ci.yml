@@ -1,0 +1,44 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    name: lint, tests, coverage, evaluation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check app tests eval
+      - name: Tests with coverage (fails below 90%)
+        run: python -m pytest --cov --cov-report=term --cov-report=xml
+      - name: Offline evaluation (fails on any ACL leakage)
+        run: python -m eval.evaluate
+      - name: Ablation study (fails on ACL leakage in any configuration)
+        run: python -m eval.ablation
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-and-eval
+          path: |
+            coverage.xml
+            eval/results/
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate compose file
+        run: docker compose config --quiet
+      - name: Validate Prometheus config and alert rules
+        run: |
+          docker run --rm --entrypoint promtool -v "$PWD/monitoring/prometheus:/etc/prometheus:ro" \
+            prom/prometheus:v2.54.1 check config /etc/prometheus/prometheus.yml
+      - name: Build image and smoke-test the stack
+        run: |
+          docker compose up -d --build --wait api prometheus
+          curl -fsS localhost:8000/health
+          curl -fsS localhost:8000/metrics | grep -q rag_index_chunks
+          docker compose down
