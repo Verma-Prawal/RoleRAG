@@ -1,0 +1,31 @@
+[project]
+name = "rolerag"
+version = "1.0.0"
+description = "RoleRAG: role-aware enterprise RAG with hybrid search, PII redaction, citations, guardrails and observability"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["B008"]  # FastAPI's Depends() in defaults is the framework idiom
+
+[tool.coverage.run]
+source = ["app", "eval"]
+branch = true
+omit = [
+    "app/tools/*",        # demo traffic generator, exercised manually via docker compose --profile loadgen
+    "eval/run_ragas.py",  # needs a paid LLM judge (OPENAI_API_KEY); run manually, see README
+]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+skip_covered = false
+exclude_also = ["if __name__ == .__main__.:"]

@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+logs/
+.pytest_cache/
+.ruff_cache/
+eval/results/ragas_results.json
+*.egg-info/
+dist/
+build/
+.DS_Store
+.coverage
+coverage.xml
+htmlcov/

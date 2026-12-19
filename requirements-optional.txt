@@ -1,0 +1,4 @@
+# Better semantics: EMBEDDER=sentence-transformers, RERANKER=cross-encoder
+sentence-transformers>=3.0
+# Real LLM answers: LLM_PROVIDER=openai (Ollama needs no extra package)
+openai>=1.40
