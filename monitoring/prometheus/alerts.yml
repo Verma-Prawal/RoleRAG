@@ -1,0 +1,75 @@
+# Alert rules. View them at http://localhost:9090/alerts.
+# Wire an Alertmanager (Slack / PagerDuty / email) to route them in production.
+groups:
+  - name: rolerag-availability
+    rules:
+      - alert: RagApiDown
+        expr: up{job="rolerag-api"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: RoleRAG API is not being scraped
+          description: Prometheus has not reached {{ $labels.instance }} for over a minute.
+
+      - alert: RagHighErrorRate
+        expr: |
+          sum(rate(http_requests_total{job="rolerag-api",status=~"5.."}[5m]))
+            / clamp_min(sum(rate(http_requests_total{job="rolerag-api"}[5m])), 1e-9) > 0.05
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: More than 5% of requests are failing with 5xx
+          description: "5xx ratio is {{ $value | humanizePercentage }} over the last 5 minutes."
+
+      - alert: RagAskLatencyP95High
+        expr: |
+          histogram_quantile(0.95,
+            sum by (le) (rate(http_request_duration_seconds_bucket{job="rolerag-api",route="/ask"}[5m]))) > 2
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: /ask p95 latency is above 2 s
+          description: "p95 is {{ $value | humanizeDuration }}. Check the generation stage panel (LLM slowness)."
+
+  - name: rolerag-governance
+    rules:
+      - alert: RagAclInvariantViolated
+        expr: increase(rag_acl_invariant_violations_total[5m]) > 0
+        labels: {severity: critical}
+        annotations:
+          summary: A forbidden chunk reached the result set
+          description: The defence-in-depth ACL check fired. Treat as a security incident and inspect the audit log.
+
+      - alert: RagPromptInjectionSpike
+        expr: sum(increase(rag_guardrail_blocks_total{reason="prompt_injection"}[10m])) > 20
+        labels: {severity: warning}
+        annotations:
+          summary: Spike in prompt-injection attempts
+          description: "{{ $value | humanize }} injection attempts blocked in 10 minutes. Possible probing; review logs/audit.jsonl."
+
+      - alert: RagAuthFailureSpike
+        expr: sum(increase(rag_auth_failures_total[5m])) > 50
+        labels: {severity: warning}
+        annotations:
+          summary: Many requests with missing or invalid API keys
+          description: Possible credential stuffing or a misconfigured client.
+
+  - name: rolerag-quality
+    rules:
+      - alert: RagLowAnswerRate
+        expr: |
+          sum(rate(rag_answers_total{outcome="answered"}[15m]))
+            / clamp_min(sum(rate(rag_answers_total{outcome!~"blocked_input"}[15m])), 1e-9) < 0.5
+          and sum(rate(rag_answers_total[15m])) > 0.05
+        for: 15m
+        labels: {severity: warning}
+        annotations:
+          summary: Fewer than half of legitimate questions get an answer
+          description: Retrieval or grounding may be degraded (index change, embedder swap, new question topics).
+
+      - alert: RagGeneratorFallbacks
+        expr: sum(increase(rag_generator_fallbacks_total[10m])) > 5
+        labels: {severity: warning}
+        annotations:
+          summary: The LLM is failing and answers are falling back to extractive mode
+          description: Check the LLM provider (OpenAI status / Ollama container).
