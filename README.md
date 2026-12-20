@@ -12,16 +12,6 @@ Employees of **Lumora Systems** (a fictional company) ask questions in plain Eng
 
 **Results** (offline, reproducible, enforced in CI): context precision **0.985**, context recall **1.000**, answer rate **1.000**, ACL leakage **0 / 288** retrieved chunks, **169 automated tests** with **95 % coverage**.
 
-| | |
-|---|---|
-| Run it | [Docker](#option-a-docker-recommended) · [local Python](#option-b-local-python) |
-| Use it | [Web UI walkthrough](#using-the-app) · [REST API](#rest-api) |
-| How models were chosen and evaluated | [Model approach and evaluation](#model-approach-training-and-evaluation) |
-| Tests | [Testing](#testing) |
-| Architecture | [Diagram](#architecture) · [request flow](docs/architecture.md) · [demo script](docs/DEMO_SCRIPT.md) |
-| Documentation | [Frontend](docs/FRONTEND.md) · [Backend API](docs/BACKEND_API.md) · [System architecture diagrams](docs/SYSTEM_ARCHITECTURE.md) |
-| Roadmap | [Future scope](#future-scope) |
-
 ## Contents
 
 1. [Architecture](#architecture)
