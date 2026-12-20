@@ -474,15 +474,6 @@ Line and branch coverage of `app/` and `eval/` (`python -m pytest --cov`):
 
 Two files are excluded on purpose: `app/tools/traffic.py` (a demo load generator, run via Docker) and `eval/run_ragas.py` (needs a paid LLM judge).
 
-### Why these tests are meaningful
-
-- **Adversarial, not just happy-path.** The access-control suite attacks retrieval with the best possible query for each restricted chunk (its own text), for every user.
-- **Non-vacuous.** Every "user X cannot see Y" test is paired with "an authorised user *can* see Y", so a broken retriever cannot make the security tests pass.
-- **Canary tokens.** Unique markers in restricted documents make leaks detectable anywhere in a response, not only in the ranked list.
-- **Quality gates.** The evaluation scores in this README are asserted by a test, so a regression fails the build.
-- **External services faked, not skipped.** OpenAI and Ollama are tested through fake clients and `httpx.MockTransport`, including outages, so the suite is offline, deterministic and fast (about 15 s, most of it the full ablation run).
-- **Enforced in CI** ([.github/workflows/ci.yml](.github/workflows/ci.yml)): lint, tests with a 90 % coverage gate, offline evaluation and ablation (both fail on any ACL leak), then a Docker build and smoke test of the running stack.
-
 ---
 
 ## Error handling
@@ -636,7 +627,7 @@ The planned components are the dashed boxes in the [architecture diagram](#archi
 - Input guardrails are regex patterns and can miss paraphrased attacks.
 - ACLs are declared by hand instead of synced from the source systems.
 
-### Roadmap
+### Process
 
 | # | Area | Item | Why it matters for this project | How it is proven |
 |---|---|---|---|---|
@@ -660,12 +651,3 @@ The planned components are the dashed boxes in the [architecture diagram](#archi
 **Suggested order:** Locust baseline (7) → Redis cache and rate limiting (1, 2) → OpenTelemetry tracing (10). Together they give a before/after story with real numbers: measure, optimise, explain.
 
 ---
-
-## AI usage
-
-> Edit this section so it accurately reflects your own process before you submit.
-
-- **Tools:** Claude (Anthropic).
-- **What it helped with:** the initial scaffold of the repository: synthetic dataset, ingestion, retrieval, governance modules, tests, evaluation scripts and documentation.
-- **What I did:** _describe what you reviewed, changed, debugged or decided yourself (for example: tuning the coverage threshold, choosing pre-filter ACLs, running RAGAS with my key, deploying)._
-- **How I verified it:** ran the full test suite and the offline evaluation, ran RAGAS with an API key, and manually tested every role in the UI.
