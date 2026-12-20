@@ -192,6 +192,12 @@ app.config.ConfigError: Invalid configuration:
 
 ---
 
+## Documentation Links
+
+- 📄 **Frontend:** [Frontend Documentation](https://docs.google.com/document/d/1s_EXK8vw0BxV6Co7KyED70j7_4hKmU9p-LXRfvhVIqk/edit?tab=t.0#heading=h.hbu51kxztbs9)
+- ⚙️ **Backend:** [Backend API Documentation](https://docs.google.com/document/d/1rYbUbmAm3PDyhaP1F3Oh9_aoS_Zfr9GoojaMESlK-uo/edit?tab=t.0#heading=h.75ih5crlpnoy)
+- 🗺️ **System Diagrams:** [Architecture & Flow Diagrams](https://docs.google.com/document/d/1aQ_z4GJazCDdajF0DP5vpvAtJRUIukeeIjvSVSVf_KI/edit?tab=t.0#heading=h.ikdgzgbyp1nn)
+
 ## Using the app
 
 ### Web UI walkthrough
